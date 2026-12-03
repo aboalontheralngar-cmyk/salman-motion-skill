@@ -4,7 +4,7 @@ description: Plan Arabic and multilingual motion graphics, storyboards, logo rev
 compatibility: Planning works in a text-capable agent. Executing generated JSX requires a licensed Adobe After Effects installation and local file access with user permission. Python 3 is optional for the local timing checker. No external services are required for planning.
 metadata:
   author: Salman Alnajjar
-  version: "21.0.0-rc3"
+  version: "21.0.0-rc4"
 ---
 
 # Salman Motion Free
@@ -29,3 +29,6 @@ All scenes cover the requested time range without accidental gaps or overlaps; e
 
 ## Optional timing checker
 When the user asks for frame-level verification, prepare a JSON storyboard using [the synthetic example](examples/storyboard.json). Use integer fps and half-open frame ranges [in_frame, out_frame); use one unique ID per primary scene, and keep ranges contiguous. Intentional layered transitions belong in each scene's visual plan, not overlapping primary ranges. Run the standalone [checker](scripts/storyboard_check.py) with the user-selected JSON path if Python and local execution are available. It reads at most 2 MB, reports JSON to stdout and makes no network requests or output file changes. Use the exit status and errors to repair the plan; warnings need visual review. It cannot verify audio, Arabic shaping or actual AE output.
+
+## Editable introduction demo
+For a simple original AE introduction, read [demo instructions](references/demo-instructions.md) and offer the [JSX template](templates/intro_demo.jsx). It is a standalone, user-run example, not a universal generator. It creates one new composition only after explicit confirmation, with four sequential scenes and editable shape and text layers. The user chooses landscape or portrait and Arabic or English. No imports, saving, networking or rendering. Do not claim native AE execution, Arabic shaping or visual quality was verified by the mock-host tests.
