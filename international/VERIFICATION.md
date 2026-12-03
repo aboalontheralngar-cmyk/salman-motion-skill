@@ -8,3 +8,6 @@
 - No commercial package built; manifest remains empty until distribution rights approval.
 - No After Effects host or multi-agent execution was available. No claim of AE render, model evaluation, Agensi approval or payment eligibility.
 - Official packaging and specification: https://www.agensi.io/docs/packaging and https://agentskills.io/specification .
+
+## RC3 additional verification
+12 local Python storyboard checker tests passed. The 4-scene synthetic demo at 30 fps / 360 frames returned ok=true, no errors or warnings. The tested checker blob is 6bd06f435cd36765de8ac8a68301a789ae5c16dd; test blob 3a5a60303eb835f3b09d926d34c4f69cb42b105d. No external services were used. Total: 20 locally passing unit tests across two tools, not a claim of 20 AE or agent evaluations.
