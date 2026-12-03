@@ -1,0 +1,3 @@
+# Distribution rights review
+Original V20 remains intact. The free candidate is independently authored general workflow guidance and synthetic examples, not a copy of the imported template, gallery or client material. No fonts, client assets or third-party code are bundled. Owner must approve distribution terms before release. Do not add an open-source license to V20 without express authorization; preserve attribution and existing third-party rights. The Pro edition must remain unbuilt until individual clearance, generalization and verification.
+Review references: https://agentskills.io/specification ; https://www.agensi.io/docs/packaging ; https://www.agensi.io/docs/security .
