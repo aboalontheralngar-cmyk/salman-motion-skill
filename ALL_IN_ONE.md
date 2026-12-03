@@ -1897,41 +1897,56 @@ V10 أوسع شرحًا: محطات XYZ، جيمبال مزدوج، انسحاب
 ## templates/mp3_vocal_onset_analyzer.py
 
 ```python
-"""
-Acoustic MP3/WAV Vocal-Onset Analyzer (250Hz - 3400Hz Bandpass Filter) for Style D
-(Spiritual Nasheed & Poetic Kinetic Typography Montage).
-Returns a sampled RMS envelope as alignment evidence, not word or verse timestamps.
-The bandpass does not separate vocals from overlapping instruments or noise.
-"""
-import subprocess
-import wave
-import struct
+"""Local band-limited RMS envelope; not vocal separation or word alignment."""
 import math
+import shutil
+import struct
+import subprocess
+import tempfile
+import wave
+from pathlib import Path
+
 
 def extract_vocal_envelope(audio_path, sr=16000, hop_sec=0.02):
-    """
-    Uses ffmpeg bandpass (250Hz-3400Hz) and returns a sampled RMS energy envelope.
-    Default hop is 20 ms; no transcription, word alignment or native AE verification.
-    """
-    tmp_wav = "/tmp/_vocal_bandpass.wav"
-    subprocess.run([
-        "ffmpeg", "-y", "-i", str(audio_path),
-        "-af", "highpass=f=250,lowpass=f=3400",
-        "-ac", "1", "-ar", str(sr), tmp_wav
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-
-    with wave.open(tmp_wav, "rb") as wf:
-        n_frames = wf.getnframes()
-        raw = wf.readframes(n_frames)
-        samples = struct.unpack(f"<{n_frames}h", raw)
-
-    hop = int(sr * hop_sec)
-    env = []
-    for start in range(0, len(samples) - hop, hop):
-        chunk = samples[start:start + hop]
-        rms = math.sqrt(sum(s * s for s in chunk) / float(hop)) / 32768.0
-        env.append((round(start / float(sr), 3), rms))
-    return env
+    """Return (seconds, normalized RMS) pairs, including a final partial hop."""
+    source = Path(audio_path).expanduser().resolve(strict=True)
+    if not source.is_file():
+        raise ValueError('Expected a local audio file')
+    if type(sr) is not int or not 8000 <= sr <= 96000:
+        raise ValueError('Sample rate must be an integer from 8000 to 96000')
+    if not isinstance(hop_sec, (int, float)) or isinstance(hop_sec, bool) or not math.isfinite(hop_sec) or not 0.001 <= hop_sec <= 10:
+        raise ValueError('Hop duration must be between 0.001 and 10 seconds')
+    hop = max(1, round(sr * hop_sec))
+    ffmpeg = shutil.which('ffmpeg')
+    if not ffmpeg:
+        raise RuntimeError('FFmpeg is required on PATH')
+    with tempfile.TemporaryDirectory(prefix='salman-rms-') as tmp:
+        output = Path(tmp) / 'bandpass.wav'
+        try:
+            subprocess.run([
+                ffmpeg, '-nostdin', '-v', 'error', '-protocol_whitelist', 'file,pipe',
+                '-i', str(source), '-map', '0:a:0', '-vn', '-sn', '-dn',
+                '-af', 'highpass=f=250,lowpass=f=3400', '-ac', '1', '-ar', str(sr),
+                '-c:a', 'pcm_s16le', '-n', str(output)
+            ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=180)
+        except subprocess.TimeoutExpired as exc:
+            raise RuntimeError('FFmpeg audio conversion exceeded 180 seconds') from exc
+        except subprocess.CalledProcessError as exc:
+            raise RuntimeError('FFmpeg could not decode the selected local audio') from exc
+        envelope, offset = [], 0
+        with wave.open(str(output), 'rb') as wf:
+            if wf.getnchannels() != 1 or wf.getsampwidth() != 2 or wf.getframerate() != sr:
+                raise ValueError('Unexpected decoded PCM format')
+            while True:
+                raw = wf.readframes(hop)
+                if not raw:
+                    break
+                count = len(raw) // 2
+                samples = struct.unpack(f'<{count}h', raw)
+                rms = math.sqrt(sum(s*s for s in samples)/count)/32768.0
+                envelope.append((round(offset/sr, 3), rms))
+                offset += count
+        return envelope
 ```
 
 ---
@@ -3862,121 +3877,138 @@ def write_stereo_wav(filepath, left_samples, right_samples):
 ## templates/svg_to_ae_bezier_parser.py
 
 ```python
+"""Convert SVG path data M/L/H/V/C/S/Q/T/Z to AE Bezier subpaths.
+
+Absolute and relative commands are supported. Elliptical arcs (A/a) must first
+be converted to cubic Beziers. Unsupported/malformed input fails explicitly.
+This parses path data only, not SVG transforms, fills or complete documents.
 """
-Reusable SVG Path (M, L, H, V, C, c, Z) to After Effects Bezier Shape Parser.
-Converts SVG vector paths into centered AE vertices, inTangents, and outTangents.
-"""
+import math
 import re
 
+TOKEN = re.compile(r'[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?|[A-Za-z]|[\s,]+')
+ARITY = {'M': 2, 'L': 2, 'H': 1, 'V': 1, 'C': 6, 'S': 4, 'Q': 4, 'T': 2}
+
+
 def parse_svg_path_to_ae_subpaths(d_str, center_x=0.0, center_y=0.0, scale=1.0):
-    tokens = re.findall(r'[MLHVCSQTAZmlhvcsqtaz]|[-+]?(?:\d*\.\d+|\d+)(?:[eE][-+]?\d+)?', d_str)
-    idx = 0
-    subpaths = []
-    cur_verts, cur_in, cur_out = [], [], []
-    cx, cy = 0.0, 0.0
-    sx, sy = 0.0, 0.0
-    cmd = None
+    if not isinstance(d_str, str) or len(d_str) > 2_000_000:
+        raise ValueError('Expected SVG path data of at most 2 million characters')
+    if not all(isinstance(x, (int, float)) and math.isfinite(x) for x in (center_x, center_y, scale)) or scale == 0:
+        raise ValueError('Center and nonzero scale must be finite')
+    tokens, pos = [], 0
+    for match in TOKEN.finditer(d_str):
+        if match.start() != pos:
+            raise ValueError(f'Invalid SVG path token at offset {pos}')
+        pos = match.end()
+        t = match.group()
+        if not all(c.isspace() or c == ',' for c in t):
+            tokens.append(t)
+    if pos != len(d_str):
+        raise ValueError(f'Invalid SVG path token at offset {pos}')
+    if not tokens:
+        return []
+    if tokens[0] not in ('M', 'm'):
+        raise ValueError('SVG path must begin with M or m')
+    result, verts, incoming, outgoing = [], [], [], []
+    current = start = (0.0, 0.0)
+    previous = None
+    cubic_control = quad_control = None
+    command, i = None, 0
 
-    def to_ae_pt(px, py):
-        return [round((px - center_x) * scale, 2), round((py - center_y) * scale, 2)]
+    def transformed(point):
+        return [round((point[0]-center_x)*scale, 2), round((point[1]-center_y)*scale, 2)]
 
-    while idx < len(tokens):
-        t = tokens[idx]
-        if re.match(r'^[MLHVCSQTAZmlhvcsqtaz]$', t):
-            cmd = t
-            idx += 1
-            if cmd in ('Z', 'z'):
-                if cur_verts:
-                    subpaths.append({"closed": True, "v": cur_verts, "i": cur_in, "o": cur_out})
-                    cur_verts, cur_in, cur_out = [], [], []
-                cx, cy = sx, sy
+    def tangent(point, origin):
+        return [round((point[0]-origin[0])*scale, 2), round((point[1]-origin[1])*scale, 2)]
+
+    def finish(closed):
+        if verts:
+            result.append({'closed': closed, 'v': [transformed(p) for p in verts],
+                           'i': incoming[:], 'o': outgoing[:]})
+        verts.clear(); incoming.clear(); outgoing.clear()
+
+    def add_point(point):
+        verts.append(point); incoming.append([0.0, 0.0]); outgoing.append([0.0, 0.0])
+
+    def add_cubic(c1, c2, end):
+        outgoing[-1] = tangent(c1, current)
+        add_point(end)
+        incoming[-1] = tangent(c2, end)
+
+    def reflect(point):
+        return (2*current[0]-point[0], 2*current[1]-point[1])
+
+    while i < len(tokens):
+        if tokens[i].isalpha():
+            command = tokens[i]
+            i += 1
+            kind = command.upper()
+            if kind == 'Z':
+                if not verts:
+                    raise ValueError('Close command has no open subpath')
+                if len(verts)>1 and verts[-1] == verts[0]:
+                    incoming[0] = incoming[-1]
+                    verts.pop(); incoming.pop(); outgoing.pop()
+                finish(True)
+                current = start
+                command, previous, cubic_control, quad_control = None, 'Z', None, None
                 continue
-        if cmd == 'M':
-            if cur_verts:
-                subpaths.append({"closed": False, "v": cur_verts, "i": cur_in, "o": cur_out})
-                cur_verts, cur_in, cur_out = [], [], []
-            cx, cy = float(tokens[idx]), float(tokens[idx+1])
-            sx, sy = cx, cy
-            cur_verts.append(to_ae_pt(cx, cy))
-            cur_in.append([0.0, 0.0])
-            cur_out.append([0.0, 0.0])
-            idx += 2
-            cmd = 'L'
-        elif cmd == 'm':
-            if cur_verts:
-                subpaths.append({"closed": False, "v": cur_verts, "i": cur_in, "o": cur_out})
-                cur_verts, cur_in, cur_out = [], [], []
-            cx += float(tokens[idx])
-            cy += float(tokens[idx+1])
-            sx, sy = cx, cy
-            cur_verts.append(to_ae_pt(cx, cy))
-            cur_in.append([0.0, 0.0])
-            cur_out.append([0.0, 0.0])
-            idx += 2
-            cmd = 'l'
-        elif cmd == 'L':
-            cx, cy = float(tokens[idx]), float(tokens[idx+1])
-            cur_verts.append(to_ae_pt(cx, cy))
-            cur_in.append([0.0, 0.0])
-            cur_out.append([0.0, 0.0])
-            idx += 2
-        elif cmd == 'l':
-            cx += float(tokens[idx])
-            cy += float(tokens[idx+1])
-            cur_verts.append(to_ae_pt(cx, cy))
-            cur_in.append([0.0, 0.0])
-            cur_out.append([0.0, 0.0])
-            idx += 2
-        elif cmd == 'H':
-            cx = float(tokens[idx])
-            cur_verts.append(to_ae_pt(cx, cy))
-            cur_in.append([0.0, 0.0])
-            cur_out.append([0.0, 0.0])
-            idx += 1
-        elif cmd == 'h':
-            cx += float(tokens[idx])
-            cur_verts.append(to_ae_pt(cx, cy))
-            cur_in.append([0.0, 0.0])
-            cur_out.append([0.0, 0.0])
-            idx += 1
-        elif cmd == 'V':
-            cy = float(tokens[idx])
-            cur_verts.append(to_ae_pt(cx, cy))
-            cur_in.append([0.0, 0.0])
-            cur_out.append([0.0, 0.0])
-            idx += 1
-        elif cmd == 'v':
-            cy += float(tokens[idx])
-            cur_verts.append(to_ae_pt(cx, cy))
-            cur_in.append([0.0, 0.0])
-            cur_out.append([0.0, 0.0])
-            idx += 1
-        elif cmd == 'C':
-            x1, y1 = float(tokens[idx]), float(tokens[idx+1])
-            x2, y2 = float(tokens[idx+2]), float(tokens[idx+3])
-            x3, y3 = float(tokens[idx+4]), float(tokens[idx+5])
-            cur_out[-1] = [round((x1 - cx) * scale, 2), round((y1 - cy) * scale, 2)]
-            cur_verts.append(to_ae_pt(x3, y3))
-            cur_in.append([round((x2 - x3) * scale, 2), round((y2 - y3) * scale, 2)])
-            cur_out.append([0.0, 0.0])
-            cx, cy = x3, y3
-            idx += 6
-        elif cmd == 'c':
-            dx1, dy1 = float(tokens[idx]), float(tokens[idx+1])
-            dx2, dy2 = float(tokens[idx+2]), float(tokens[idx+3])
-            dx3, dy3 = float(tokens[idx+4]), float(tokens[idx+5])
-            cur_out[-1] = [round(dx1 * scale, 2), round(dy1 * scale, 2)]
-            x3, y3 = cx + dx3, cy + dy3
-            cur_verts.append(to_ae_pt(x3, y3))
-            cur_in.append([round((dx2 - dx3) * scale, 2), round((dy2 - dy3) * scale, 2)])
-            cur_out.append([0.0, 0.0])
-            cx, cy = x3, y3
-            idx += 6
+            if kind not in ARITY:
+                raise ValueError(f'Unsupported SVG command {command}; convert arcs to cubic curves first')
+        elif command is None:
+            raise ValueError(f'Expected an SVG command at token {i}')
+        kind = command.upper()
+        count = ARITY[kind]
+        if i+count > len(tokens) or any(t.isalpha() for t in tokens[i:i+count]):
+            raise ValueError(f'Incomplete {command} command at token {i}')
+        values = [float(t) for t in tokens[i:i+count]]
+        if not all(math.isfinite(x) for x in values):
+            raise ValueError('Non-finite path coordinate')
+        i += count
+        relative = command.islower()
+
+        def point(x, y):
+            return (x+current[0], y+current[1]) if relative else (x,y)
+
+        if kind == 'M':
+            finish(False)
+            current = start = point(*values)
+            add_point(current)
+            command = 'l' if relative else 'L'
         else:
-            idx += 1
-    if cur_verts:
-        subpaths.append({"closed": False, "v": cur_verts, "i": cur_in, "o": cur_out})
-    return subpaths
+            if not verts:
+                start = current
+                add_point(current)
+            if kind == 'L':
+                end = point(*values); add_point(end)
+            elif kind == 'H':
+                end = (current[0]+values[0] if relative else values[0], current[1]); add_point(end)
+            elif kind == 'V':
+                end = (current[0], current[1]+values[0] if relative else values[0]); add_point(end)
+            elif kind == 'C':
+                c1, c2, end = point(*values[:2]), point(*values[2:4]), point(*values[4:])
+                add_cubic(c1, c2, end); cubic_control = c2
+            elif kind == 'S':
+                c1 = reflect(cubic_control) if previous in ('C','S') and cubic_control is not None else current
+                c2, end = point(*values[:2]), point(*values[2:])
+                add_cubic(c1, c2, end); cubic_control = c2
+            else:
+                if kind == 'Q':
+                    q, end = point(*values[:2]), point(*values[2:])
+                else:
+                    q = reflect(quad_control) if previous in ('Q','T') and quad_control is not None else current
+                    end = point(*values)
+                c1 = tuple(current[k]+(q[k]-current[k])*2/3 for k in (0,1))
+                c2 = tuple(end[k]+(q[k]-end[k])*2/3 for k in (0,1))
+                add_cubic(c1,c2,end); quad_control = q
+            current = end
+        previous = kind
+        if kind not in ('C','S'): cubic_control = None
+        if kind not in ('Q','T'): quad_control = None
+    finish(False)
+    if any(not math.isfinite(n) for path in result for key in ('v','i','o') for pair in path[key] for n in pair):
+        raise ValueError('Transformed SVG coordinates overflow')
+    return result
 ```
 
 ---
