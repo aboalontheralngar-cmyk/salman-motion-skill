@@ -79,3 +79,9 @@ python3 tools/build_bundle.py --check
 ارفع ملفات المصدر وALL_IN_ONE.md معًا إلى فرع main. يظل الرابط ثابتًا ويعرض النسخة المنشورة الحالية. نسخة المهارة المثبتة في ChatGPT وهذا المستودع وجهتان منفصلتان؛ تحديث إحداهما لا يحدّث الأخرى تلقائيًا دون عملية مزامنة. عند طلب تحديث المهارة من المساعد، اطلب تحديث نسخة GitHub وإعادة بناء الملف الموحّد أيضًا.
 
 المستودع يحتوي ملفات المهارة فقط، دون صور المشاريع أو التسجيلات أو بيانات الدخول. لم يُضف ترخيص عام لإعادة التوزيع؛ يحتفظ أصحاب المحتوى بحقوقهم.
+
+## International release development (V21 RC2)
+
+The V20 personal skill and its unified bundle remain intact. International release candidates and review evidence are in [international/](international/README.md). The [free candidate](international/editions/salman-motion-free/SKILL.md) is separately scoped; the Pro package is not released. See [source audit](international/SOURCE-AUDIT.md) and [verification](international/VERIFICATION.md). No marketplace submission or actual AE runtime validation has occurred. Do not publish from the original source tree; release packaging is blocked pending reviewed manifest entries.
+
+للتطوير العالمي: النسخة الأصلية محفوظة؛ الإصدار المجاني المرشح والمراجعات منفصلة، ولم يُعتمد النشر بعد.

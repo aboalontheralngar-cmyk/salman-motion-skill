@@ -1,0 +1,2 @@
+# Privacy / الخصوصية
+Use only project inputs authorized by the user. Do not transmit files, credentials, environment variables, client identities or recordings to external services without explicit consent. Prefer local processing. Ask before writing outside the chosen output directory, overwriting files, changing project-wide settings or running external executables. Do not enable After Effects network/file access silently. Report actual tool execution and limitations. Never include client-specific materials in distributable examples without permission.
