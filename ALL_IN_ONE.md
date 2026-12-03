@@ -316,7 +316,7 @@ function resolveAndApplyArabicFont(txtDocProp, doc, familyKey, weightKey, candid
 ### النمط الثاني (Style B): تحريك الشعارات والهويات البصرية (`Logo & Identity Animation`)
 - **متى يُستخدم**: عند إرفاق شعار بصيغة `SVG` أو فيديو مرجعي لتحريك شعار مؤسسة أو علامة تجارية، أو كمشهد ختامي (`Outro / Brand Lockup`) في الإعلانات.
 - **البنية الإلزامية والأساليب المعتمدة**:
-  1. **تحويل ملف الـ`SVG` بالكامل إلى طبقات `Shape Layers` أصلية** (`vertices`, `inTangents`, `outTangents`) باستخدام أداة التحليل المرفقة في `templates/svg_to_ae_bezier_parser.py` حتى تبقى أجزاء الشعار فيكتور 100% قابلة للتعديل.
+  1. **تحويل مسارات الـ`SVG` المدعومة إلى طبقات `Shape Layers` أصلية** (`vertices`, `inTangents`, `outTangents`) باستخدام `templates/svg_to_ae_bezier_parser.py`. تُدعَم أوامر M/L/H/V/C/S/Q/T/Z المطلقة والنسبية؛ حوّل الأقواس A/a إلى منحنيات تكعيبية أولًا، وطبّق transforms وعالج التعبئة منفصلًا. ارفض المسار غير المدعوم بدل إسقاط أجزائه بصمت، وقارن الشكل الناتج بالشعار المعتمد.
   2. **الأسلوب الأول لتحريك الشعار — التلاحم الهندسي المنزلق من زاويتين متقابلتين (`Signature Split-Slide Diagonal Logo Lockup`)**:
      - **حركة مفضّلة ومعتمدة لجمالها وسلاستها العالية**:
      - تنزلق الكتلة الأساسية للشعار (`LOGO_GREEN_BASE`) قطريًا من أسفل اليسار (`[targetX - 260, targetY + 130] -> [targetX, targetY]`) خلال `0.82s` بمنحنى سرعة `EaseCopy` (`Influence = 86% / 86%`) مع ظهور تدريجي سريع (`Opacity: 0 -> 100%` في `0.40s`).
@@ -476,9 +476,9 @@ function resolveAndApplyArabicFont(txtDocProp, doc, familyKey, weightKey, candid
 - `references/packaging-and-windows-zip-rules.md`: قواعد بناء الحزمة المضغوطة وضمان ظهور ملف `.jsx` في جميع أنظمة التشغيل.
 - `references/PRE_DELIVERY_CHECKLIST.md`: قائمة الفحص البرمجية الإلزامية قبل تسليم أي مشروع (بما فيها فحص `Shape.vertices` الصارم في Node.js).
 - `templates/salman_motion_starter_template.js`: القالب البرمجي الدفاعي الجاهز (شامل دوال الغوص بالكاميرا عبر الخرائط، دبوس الرادار، وحركة تلاحم الشعار `buildSplitSlideLogoLockup`).
-- `templates/svg_to_ae_bezier_parser.py`: أداة بايثون لتحويل أي ملف `SVG` إلى مسارات After Effects Bezier أصلية.
+- `templates/svg_to_ae_bezier_parser.py`: أداة بايثون لتحويل بيانات المسارات M/L/H/V/C/S/Q/T/Z إلى مسارات Bezier أصلية؛ تتطلب معالجة الأقواس والتحويلات الخارجية مسبقًا.
 - `templates/stereo_wav_sfx_generator.py`: مولّد المؤثرات الصوتية (`48kHz Stereo WAV`) المتزامنة مع الموشن جرافيك والغوص البصري.
-- `templates/mp3_vocal_onset_analyzer.py`: غلاف طاقة RMS بعد ترشيح 250–3400Hz للمساعدة في المحاذاة؛ لا يستخرج كلمات أو توقيت أشطر بمفرده.
+- `templates/mp3_vocal_onset_analyzer.py`: غلاف طاقة RMS محلي عبر FFmpeg بعد ترشيح 250–3400Hz للمساعدة في المحاذاة؛ يستخدم ملفات مؤقتة منفصلة ويحافظ على الأصل، ولا يستخرج كلمات أو توقيت أشطر بمفرده.
 
 - [references/logo-animation-gallery-ae.md](references/logo-animation-gallery-ae.md): فهرس 17 حركة مع خطط توقيت مقترحة وتحويلها إلى أدوات AE.
 - [references/logo-animation-production.md](references/logo-animation-production.md): إعداد الشعار، المسارات الوسطية، توافق Morph، الشفافية، أداء الجزيئات وفحص الختام.
