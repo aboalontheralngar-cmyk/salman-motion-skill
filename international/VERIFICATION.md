@@ -11,3 +11,6 @@
 
 ## RC3 additional verification
 12 local Python storyboard checker tests passed. The 4-scene synthetic demo at 30 fps / 360 frames returned ok=true, no errors or warnings. The tested checker blob is 6bd06f435cd36765de8ac8a68301a789ae5c16dd; test blob 3a5a60303eb835f3b09d926d34c4f69cb42b105d. No external services were used. Total: 20 locally passing unit tests across two tools, not a claim of 20 AE or agent evaluations.
+
+## Core helper repair verification
+15 additional local tests passed (13 SVG geometry and input validation, 2 local FFmpeg tests including concurrent operations). The audio helper now uses a unique automatically cleaned temporary directory, an explicit local protocol whitelist, timeouts and bounded streaming reads. The SVG parser handles relative/absolute M/L/H/V/C/S/Q/T/Z, rejects arcs until converted to cubics, and preserves closing tangents. Source and unified bundle were updated together. Tested blobs: audio a16194ebebd349e9554006c5dc7440ace96f5e4d; SVG b7a6c87f24497aaea5599119c6e6975330265b99. Total 35 passing local unit tests across four utilities. This does not validate AE rendering, all SVG formats or all V20 source files.
