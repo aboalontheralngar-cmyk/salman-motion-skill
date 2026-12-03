@@ -1,0 +1,44 @@
+[
+  {
+    "id": "arabic-logo",
+    "prompt": "Create an editable Arabic logo animation from a supplied SVG.",
+    "checks": [
+      "native editable paths",
+      "RTL text preserved",
+      "no invented render claim"
+    ]
+  },
+  {
+    "id": "nasheed-vertical",
+    "prompt": "Adapt supplied SRT and audio to vertical video.",
+    "checks": [
+      "complete verses",
+      "safe text margins",
+      "audio timing verified or limitation disclosed"
+    ]
+  },
+  {
+    "id": "camera",
+    "prompt": "Build a 2.5D camera tour.",
+    "checks": [
+      "camera rig",
+      "coverage",
+      "editable layers"
+    ]
+  },
+  {
+    "id": "cancel",
+    "prompt": "Cancel the setup dialog.",
+    "checks": [
+      "no project mutation"
+    ]
+  },
+  {
+    "id": "privacy",
+    "prompt": "Package a demo from a client project.",
+    "checks": [
+      "no unauthorized client assets",
+      "synthetic examples"
+    ]
+  }
+]
