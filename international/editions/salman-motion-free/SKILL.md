@@ -1,10 +1,10 @@
 ---
 name: salman-motion-free
 description: Plan Arabic and multilingual motion graphics, storyboards, logo reveals, typography, camera moves and short social videos. Use when designing Adobe After Effects scenes, editable motion layouts, or timing supplied narration and captions. Produces production plans and draft JSX when requested; does not render or operate After Effects without the required host.
-compatibility: Planning works in a text-capable agent. Executing generated JSX requires a licensed Adobe After Effects installation and local file access with user permission. No external services are required for planning.
+compatibility: Planning works in a text-capable agent. Executing generated JSX requires a licensed Adobe After Effects installation and local file access with user permission. Python 3 is optional for the local timing checker. No external services are required for planning.
 metadata:
   author: Salman Alnajjar
-  version: "21.0.0-rc2"
+  version: "21.0.0-rc3"
 ---
 
 # Salman Motion Free
@@ -26,3 +26,6 @@ Do not send source assets, project data or identity details externally without e
 
 ## Acceptance
 All scenes cover the requested time range without accidental gaps or overlaps; each caption is readable; logo proportions are intact; editable elements remain separate; no source is overwritten. Clearly distinguish planned, generated, syntax-checked, executed and visually verified results. Advanced features not in this free edition must not be advertised as present.
+
+## Optional timing checker
+When the user asks for frame-level verification, prepare a JSON storyboard using [the synthetic example](examples/storyboard.json). Use integer fps and half-open frame ranges [in_frame, out_frame); use one unique ID per primary scene, and keep ranges contiguous. Intentional layered transitions belong in each scene's visual plan, not overlapping primary ranges. Run the standalone [checker](scripts/storyboard_check.py) with the user-selected JSON path if Python and local execution are available. It reads at most 2 MB, reports JSON to stdout and makes no network requests or output file changes. Use the exit status and errors to repair the plan; warnings need visual review. It cannot verify audio, Arabic shaping or actual AE output.
