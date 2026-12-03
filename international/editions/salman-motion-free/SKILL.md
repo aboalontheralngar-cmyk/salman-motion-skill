@@ -22,7 +22,7 @@ Create a coherent visual plan before animation. Preserve the user’s source art
 7. Deliver the scene table, required assets and assumptions, plus an acceptance checklist. If real AE execution or video rendering is possible with user approval, inspect the resulting frames and record actual findings.
 
 ## Safety
-Do not send source assets, project data or identity details externally without explicit authorization. Use user-selected input and output paths only. Never enable network/file permissions, install dependencies or change project-wide settings silently. Never claim that an image, JSX or render was produced if only a plan was written. Do not reproduce third-party artwork or distribute fonts unless licensed.
+See [privacy and permissions](PRIVACY.md). Do not send source assets, project data or identity details externally without explicit authorization. Use user-selected input and output paths only. Never enable network/file permissions, install dependencies or change project-wide settings silently. Never claim that an image, JSX or render was produced if only a plan was written. Do not reproduce third-party artwork or distribute fonts unless licensed.
 
 ## Acceptance
 All scenes cover the requested time range without accidental gaps or overlaps; each caption is readable; logo proportions are intact; editable elements remain separate; no source is overwritten. Clearly distinguish planned, generated, syntax-checked, executed and visually verified results. Advanced features not in this free edition must not be advertised as present.
