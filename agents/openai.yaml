@@ -1,5 +1,5 @@
 interface:
-  display_name: مهارة سلمان للموشن جرافيك V20
+  display_name: مهارة سلمان للموشن جرافيك V21
   short_description: موشن عربي وكولاج 2.5D متصل وكواليس متزامنة
   default_prompt: استخدم $salman-after-effects-motion لبناء مشاهد عربية وفق هويتي
     بكاميرا وجيمبال ومحطات ذات عمق حقيقي، مع كواليس متزامنة عند طلبها.

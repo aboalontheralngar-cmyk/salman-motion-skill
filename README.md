@@ -1,4 +1,4 @@
-# مهارة سلمان للموشن جرافيك - V20
+# مهارة سلمان للموشن جرافيك - V21
 
 مهارة عربية لبناء مشاهد موشن جرافيك، وستوريبورد، وتحريك شعارات، ومشاريع Adobe After Effects عبر JSX. تتضمن الأنماط A-G، ووصفات الشعارات L01-L17، وقواعد العربية والكاميرا والهوية ومراجعة المشاهد وتسليمها.
 
@@ -17,6 +17,10 @@ https://raw.githubusercontent.com/aboalontheralngar-cmyk/salman-motion-skill/mai
 > المشروع المطلوب: [اكتب طلبك هنا]
 
 فتح الرابط يعتمد على أدوات النموذج. إن تعذرت عليه قراءة الرابط، افتح ALL_IN_ONE.md واضغط Raw، ثم انسخ محتواه أو أرفقه كملف. الرابط لا يثبّت المهارة تلقائيًا ولا يضمن الاحتفاظ بها بين الجلسات؛ أرسله في كل جلسة جديدة تحتاجها.
+
+## إضافات V21
+
+[بناء المشاريع الطويلة](references/lightweight-builds.md) مع قالب JSX لمشاركة المصادر وقياس زمن المراحل وتثبيت الفريم.
 
 ## إضافات V20
 
@@ -82,6 +86,6 @@ python3 tools/build_bundle.py --check
 
 ## International release development (V21 RC4)
 
-The V20 personal skill and its unified bundle remain intact. International release candidates and review evidence are in [international/](international/README.md). The [free candidate](international/editions/salman-motion-free/SKILL.md) is separately scoped; the Pro package is not released. See [source audit](international/SOURCE-AUDIT.md) and [verification](international/VERIFICATION.md). No marketplace submission or actual AE runtime validation has occurred. Do not publish from the original source tree; release packaging is blocked pending reviewed manifest entries.
+The personal skill and its unified bundle are maintained separately from the international candidates. International release candidates and review evidence are in [international/](international/README.md). The [free candidate](international/editions/salman-motion-free/SKILL.md) is separately scoped; the Pro package is not released. See [source audit](international/SOURCE-AUDIT.md) and [verification](international/VERIFICATION.md). No marketplace submission or actual AE runtime validation has occurred. Do not publish from the original source tree; release packaging is blocked pending reviewed manifest entries.
 
 للتطوير العالمي: النسخة الأصلية محفوظة؛ الإصدار المجاني المرشح والمراجعات منفصلة، ولم يُعتمد النشر بعد.

@@ -1,38 +1,40 @@
-# مهارة سلمان للموشن جرافيك - النسخة الموحّدة V20
+# مهارة سلمان للموشن جرافيك - النسخة الموحّدة V21
 
 هذا الملف مولّد من ملفات المصدر في المستودع. اقرأ التعليمات الأساسية أولًا، ثم المراجع والقوالب المناسبة للمشروع. يتضمن الكود النصي كاملًا، ولا يتضمن أصولًا ثنائية أو مشاريع خاصة أو إثباتًا لتشغيل After Effects.
 
 ## فهرس الملفات
 
 1. [SKILL.md](#file-1)
-2. [references/PRE_DELIVERY_CHECKLIST.md](#file-2)
-3. [references/brand-led-scene-review.md](#file-3)
-4. [references/calligraphy-dual-path-and-shine.md](#file-4)
-5. [references/direction-rhythm-and-render-review.md](#file-5)
-6. [references/editorial-collage-and-breakdown.md](#file-6)
-7. [references/extendscript-defensive-rules.md](#file-7)
-8. [references/illustration-depth-and-glass-shine.md](#file-8)
+2. [references/brand-led-scene-review.md](#file-2)
+3. [references/calligraphy-dual-path-and-shine.md](#file-3)
+4. [references/direction-rhythm-and-render-review.md](#file-4)
+5. [references/editorial-collage-and-breakdown.md](#file-5)
+6. [references/extendscript-defensive-rules.md](#file-6)
+7. [references/illustration-depth-and-glass-shine.md](#file-7)
+8. [references/lightweight-builds.md](#file-8)
 9. [references/logo-animation-gallery-ae.md](#file-9)
 10. [references/logo-animation-production.md](#file-10)
 11. [references/motion-styles-and-choreography.md](#file-11)
 12. [references/nasheed-layout-and-i2v.md](#file-12)
 13. [references/packaging-and-windows-zip-rules.md](#file-13)
-14. [references/prebuild-dialog-and-timed-nasheed.md](#file-14)
-15. [references/reference-ledger-and-render-review.md](#file-15)
-16. [references/soft-3d-continuous-transitions.md](#file-16)
-17. [references/spatial-arena-camera-and-ui.md](#file-17)
-18. [templates/mp3_vocal_onset_analyzer.py](#file-18)
-19. [templates/salman_calligraphy_glass_shine_v08_template.jsx](#file-19)
-20. [templates/salman_motion_starter_template.js](#file-20)
-21. [templates/salman_motion_timing_helpers.js](#file-21)
-22. [templates/salman_prebuild_setup.jsx](#file-22)
-23. [templates/salman_spatial_arena_helpers.js](#file-23)
-24. [templates/stereo_wav_sfx_generator.py](#file-24)
-25. [templates/svg_to_ae_bezier_parser.py](#file-25)
-26. [scripts/review_motion_render.py](#file-26)
-27. [scripts/sample_editorial_camera.py](#file-27)
-28. [scripts/validate_motion_project.py](#file-28)
-29. [scripts/validate_png_assets.py](#file-29)
+14. [references/PRE_DELIVERY_CHECKLIST.md](#file-14)
+15. [references/prebuild-dialog-and-timed-nasheed.md](#file-15)
+16. [references/reference-ledger-and-render-review.md](#file-16)
+17. [references/soft-3d-continuous-transitions.md](#file-17)
+18. [references/spatial-arena-camera-and-ui.md](#file-18)
+19. [templates/mp3_vocal_onset_analyzer.py](#file-19)
+20. [templates/salman_build_context.js](#file-20)
+21. [templates/salman_calligraphy_glass_shine_v08_template.jsx](#file-21)
+22. [templates/salman_motion_starter_template.js](#file-22)
+23. [templates/salman_motion_timing_helpers.js](#file-23)
+24. [templates/salman_prebuild_setup.jsx](#file-24)
+25. [templates/salman_spatial_arena_helpers.js](#file-25)
+26. [templates/stereo_wav_sfx_generator.py](#file-26)
+27. [templates/svg_to_ae_bezier_parser.py](#file-27)
+28. [scripts/review_motion_render.py](#file-28)
+29. [scripts/sample_editorial_camera.py](#file-29)
+30. [scripts/validate_motion_project.py](#file-30)
+31. [scripts/validate_png_assets.py](#file-31)
 
 ---
 
@@ -43,7 +45,7 @@
 ---
 name: salman-after-effects-motion
 description: >
-  Salman Motion V20: create editable Arabic motion graphics and Adobe After Effects projects
+  Salman Motion V21: create editable Arabic motion graphics and Adobe After Effects projects
   with ExtendScript JSX, native shapes, SVG/Bezier paths, Arabic typography, camera tours,
   map dives, nasheed timing and stereo SFX. Use for logo/brand animation, motion storyboards,
   brand-consistent scene redesign and open AE project requests. Includes Styles A-G:
@@ -57,7 +59,11 @@ description: >
   Includes ES3 rules, lightweight packaging and honest validation limits.
 ---
 
-# Salman After Effects Motion (V20 — الكولاج التحريري المتصل وكواليس الحركة)
+# Salman After Effects Motion (V21 — بناء المشاريع الطويلة)
+
+## بناء المشاريع الطويلة — V21
+
+عند بناء عشرات المشاهد أو أكثر من مقاس، طبّق [دليل البناء الخفيف](references/lightweight-builds.md) لتشارك المصادر وتقيس زمن البناء داخل After Effects.
 
 ## الكولاج التحريري 2.5D وكواليس الحركة — V20
 
@@ -489,95 +495,6 @@ function resolveAndApplyArabicFont(txtDocProp, doc, familyKey, weightKey, candid
 
 <a id="file-2"></a>
 
-## references/PRE_DELIVERY_CHECKLIST.md
-
-# قائمة الفحص الإلزامية قبل التسليم (PRE-DELIVERY CHECKLIST V19)
-
-قبل تسليم المشروع، افحص البنود المنطبقة أدناه. سجّل ما اختُبر برمجيًا وما اختُبر داخل AE وما لم يُختبر؛ لا تعلن نجاح بند يحتاج تشغيلًا فعليًا بناءً على فحص ساكن.
-
-حدّد نوع التسليم أولًا: طبّق بنود JSX وAssets على مشروع AE، لا حزمة صور أو حزمة المهارة. لحزم الصور، طبّق بند الهوية والمراجعة في النهاية وفحوص PNG وZIP وPDF المنطبقة.
-
-- [ ] **1. وجود ملف `.jsx` داخل ملف الـ`.zip` فعليًا**:
-  - فحص أرشيف `.zip` عبر `zipfile.ZipFile(zip_path).namelist()` والتأكد من وجود ملف `.jsx` (بالاسمين العربي والإنجليزي) في الجذر المباشر (`Root`) وبجانب مجلد `Assets/` مباشرةً، وأنه غير فارغ وكامل الاعتمادات، مع أصل واحد لكل ملف في Assets وإصدار متطابق عبر أسماء التسليم والكود.
-- [ ] **2. التسمية العربية والثنائية (`Arabic & Bilingual Naming`)**:
-  - اسم ملف `.zip` الخارجي واسم ملف `.jsx` يبدآن بعنوان عربي واضح.
-  - جميع المجلدات والكومبوزيشنات والطبقات داخل After Effects تحمل اسمًا ثنائيًا (`ENGLISH | عربي`).
-  - نافذة التنبيه الختامية `alert(...)` مكتوبة باللغة العربية الواضحة وتتضمن تفصيل المشروع والخط المطبق فعليًا.
-- [ ] **3. التحقق القرائي من الخطوط العربية (`Font Auto-Resolution + Read-Back`)**:
-  - استخدام دالة `resolveAndApplyArabicFont` التي تفحص `app.fonts.allFonts` أولًا ثم تقرأ `txtDocProp.value.font` بعد `setValue(doc)` للتأكد من تطبيق خط `LinaRound` أو `Shubbak` وعدم تجاهله بصمت.
-- [ ] **4. إصلاحات الكاميرا والأداء لـ After Effects 2026 (`Camera & CUDA GPU Fixes`)**:
-  - استخدام `createCenteredCameraRig` لتصفير إزاحة `[-960, -540]` بعد ربط الكاميرا بالـ`Null`.
-  - تصفير `ADBE Anchor Point` على `[0, 0, 0]` لكل `Shape Layer` بعد إضافة عناصر الفيكتور.
-  - تفعيل `enableGpuAnd16Bit()` (`GpuAccelType.CUDA` + `bitsPerChannel = 16`).
-  - ضبط `collapseTransformation = false` على طبقة `MASTER_BOARD` ثلاثية الأبعاد داخل `MAIN_COMP`.
-- [ ] **5. التوافق الصارم مع ExtendScript ES3 ومحرك V8**:
-  - خلو الكود تمامًا من `let`, `const`, `=>`, `.forEach`, `.map`, `.filter`, Template Literals.
-  - عدم استخدام جمع المصفوفات المباشر `value + [dx, dy, dz]` داخل تعبيرات After Effects.
-  - استخدام مصفوفة من عنصر واحد `[inEase], [outEase]` عند تطبيق `setTemporalEaseAtKey` على الخصائص المكانية (`ADBE Position`).
-  - إعادة جلب المراجع بالاسم بعد كل استدعاء لـ`addProperty()` داخل مجموعات الأشكال أو المؤثرات.
-
-- [ ] **6. الفحص الصارم لمسارات الفيكتور (`Strict Shape.vertices Setter Validation`)**:
-  - التأكد من أن دالة `addBezierSubpathsGroup` تقرأ `spData.vertices || spData.v` و`spData.inTangents || spData.i` و`spData.outTangents || spData.o`.
-  - تشغيل محاكي Node.js الصارم (`Object.defineProperty(Shape.prototype, 'vertices', ...)`) للتأكد من عدم تمرير `undefined` لأي خاصية `vertices` في جميع طبقات الشعار والأشكال.
-
-- [ ] **7. الإخراج والإيقاع والعربية (V12)**:
-  - تحديد الرسالة والنبرة والعنصر الرئيسي، وتخطيط وصلات المشاهد حسب [مرجع الإخراج](direction-rhythm-and-render-review.md).
-  - تكييف التوقيت مع القراءة، وعدم فرض الارتداد أو الحركة المستمرة على العمل الهادئ.
-  - عند توفر AE، اختبار أصعب لقطة وفحص الرندر بصريًا وسماع الصوت عند وجوده؛ وإلا التصريح بعدم الاختبار.
-  - مقارنة قفل الشعار بالأصل وفحص اتصال العربية والتشكيل والشفافية عند انطباقها.
-  - عدم استخدام نجاح فاحص HTML/DOM أو محاكي JSX كدليل على صحة AEP أو جودة الرندر.
-
-- [ ] **8. الهوية ومعنى المشهد وتسليم الصور (V14)**:
-  - ربط الفعل بمعنى البيت المعتمد دون تغيير نصه أو تفسيره حرفيًا بثمار زراعية في مشهد تنمية القدرات.
-  - توحيد ألوان جميع العناصر وفق هوية العميل، وقصر ملف التدريبات العقلية على أعمال المؤسسة.
-  - تقديم تصحيح السماء أو أي تعديل موضعي أخير على خطة تنويع الخلفيات، وإزالة سواد واجهة لقطة الشاشة فقط.
-  - التحقق من الزي العربي والنشاط التعليمي وارتكاز الأقدام والأيدي عند انطباقها.
-  - مطابقة الشعار بمصدره ومراجعة النص القرآني والترقيم؛ عدم اعتماد الكتابة المولدة مرجعًا.
-  - اختيار آخر نسخة لكل مشهد فقط، وتطابق ترقيم ZIP الصور مع PDF الملاحظات العربية بعد مراجعة الرندر.
-
-- [ ] **9. المخطوطات والكشف والريشة (V15)**:
-  - فصل مسار الكشف العريض عن مسار الريشة المرئي، وفحص التغطية قبل إعلان 100%.
-  - تكييف السرعة وسمك 18/6px والاستدقاق والارتداد مع الحرف والمقاس؛ عودة لون التشكيل بعد الومضة.
-  - فصل ألفا الشعار وWHITE_BUMP عن الريشة والفقاعات، والتحقق الفعلي من معاملات CC Glass أو تعطيله.
-  - فحص خاتمة الشعار والخلفية الداكنة وترتيب طبقات اللون؛ عدم توريث ألوان مثال سلمان أو افتراضاته إلى العميل.
-  - قراءة قيود قالب V08 المستورد في [مرجع المخطوطات](calligraphy-dual-path-and-shine.md) قبل إعادة استخدامه، مع إبقاء Style F الحالي ووصفات الشعارات والهوية السابقة.
-
-- [ ] **10. تنويع الأبيات وتسليم I2V (V16)**:
-  - قياس النص والرسم والهوامش في المقاس الفعلي، واختيار التوزيع ووصفة التحريك وفق المعنى ووقت القراءة.
-  - ترقيم الإعادات الصوتية وتحديد توقيتها، وتخطيط تنويعها دون مساس بالنص أو الصوت.
-  - إبقاء العربية مستقلة، وعدم وصف الصور أو الفيديو بأنها فيكتور قابل لتعديل أجزائه.
-  - فحص الأبيض والملابس وMultiply على الخلفية النهائية، وتطابق المقاس والمدة وFPS قبل Replace Footage.
-  - إرفاق دليل اللقطات والبرومبتات عند اختيار هذا المسار، وتسجيل ما شُغّل في AE أو I2V وما لم يُختبر.
-
-- [ ] **11. نافذة الإعداد والتوقيت والرندر (V17)**:
-  - الإلغاء يسبق أي استيراد/إنشاء؛ الأخطاء تبقي نافذة الإعداد قابلة للتصحيح، والاعتمادات لا تتضمن أسماء موروثة.
-  - مفاتيح الواجهة تربط ميزات منفذة، والمقاس وFPS والخط وقوة الحركة تطبق فعليًا، مع فحص أقصى حركة والحواف.
-  - فحص التوقيت النهائي بعد الإزاحة، بما فيه المقدمة الخالية واللازمة وfixedTiming؛ تطابق العلامات مع ظهور الكلمات دون قص صامت.
-  - فحص مرجع الصوت للطيف ووحدات خصائصه؛ تقدم الوقت خطي وتلاشيه مستقل، مع معايرة المؤثرات على الرندر.
-  - سجل المرجع يغطي المدة المعنية كاملة، ومصفوفة المقارنة تميز الهوية المطلوبة عن شكل المرجع.
-  - مراجعة الفيديو المشفر والعربية كاملة الدقة والصوت عند توفره؛ تمييز فحص البيانات/الصياغة والمحاكاة عن تشغيل AE.
-
-- [ ] **12. الوصلات والتدرّج والكاميرا والارتداد (V18)**:
-  - فصل الصفة المرصودة عن آلية محتملة أو وصفة مقترحة؛ عدم اعتماد حركة الدراسة السابقة نهائيًا بعد ملاحظة المستخدم.
-  - تماس المجسمات بالقاعدة، واتساق الخامات والضوء وألوان العميل، وتحديد قابلية تحرير PNG/الأجزاء/Rig.
-  - استمرارية اللون وقراءة النص في منتصف تغير التدرج، وتغطية جميع زوايا المسحة أو الدائرة.
-  - فصل الكاميرا عن حركة الواجهة ومحتواها، وفحص المنظور والحواف عند الذروة وأقصى إعداد حركة.
-  - تمايز الحركة الرئيسية والعوم والارتداد، وعدم تجاوز حدود الألفا والألوان أو إضافة easing ثانٍ للقيم المأخوذة مسبقًا.
-  - مقارنة قبل الحركة/ذروتها/استقرارها، ومراجعة القصور الذي حدده المستخدم دون ادعاء تطابق الرندر البرمجي مع AE.
-
-- [ ] **13. الساحة الموحدة والجيمبال والواجهات (V19 / Style G)**:
-  - هرم path → gimbal → camera، وإحداثيات محلية بعد الربط، مع فصل الحركة الرئيسية والفرعية وعدم طمس زاوية الأصل بالعوم.
-  - فحص مجال الرؤية عند التحولات والانسحاب وإعادة الزيارة؛ لا اعتبار ΔZ=3800 ضمانًا ولا إخفاء Null بديلًا لإخفاء الأبناء.
-  - ملكية واحدة لمفاتيح الشفافية والتوقيت، وعدم عودة trace بعد تلاشيه؛ نافذة عرض فعلية لكل طبقة مرئية بحسب خطة اللقطة.
-  - محاور مشتركة للكتابة والقلم، وبطاقات وشارات مرتبة في العمق، وتمييز القرص الملون عن portal matte والتفاعل المصور عن التفاعل الحقيقي.
-  - إعادة تخطيط الحوار والشبكة للأفقي والعمودي وقياس Cover من الأصول، ومراجعة العربية عند Full وإعداد الرندر النهائي.
-  - الإلغاء لا يختار صوتًا آخر بصمت؛ الصوت المحذوف عمدًا لا يولد ادعاء مزامنة أو فشلًا في التحليل البصري.
-  - عدم نقل ألوان العميل أو هندسة شعاره وصوره إلى القالب العام، وعدم إعلان اكتمال محرك غير مرفق.
-
----
-
-<a id="file-3"></a>
-
 ## references/brand-led-scene-review.md
 
 # الهوية ومعنى المشهد والمراجعة العربية - V14
@@ -692,7 +609,7 @@ function resolveAndApplyArabicFont(txtDocProp, doc, familyKey, weightKey, candid
 
 ---
 
-<a id="file-4"></a>
+<a id="file-3"></a>
 
 ## references/calligraphy-dual-path-and-shine.md
 
@@ -784,7 +701,7 @@ function resolveAndApplyArabicFont(txtDocProp, doc, familyKey, weightKey, candid
 
 ---
 
-<a id="file-5"></a>
+<a id="file-4"></a>
 
 ## references/direction-rhythm-and-render-review.md
 
@@ -891,7 +808,7 @@ function resolveAndApplyArabicFont(txtDocProp, doc, familyKey, weightKey, candid
 
 ---
 
-<a id="file-6"></a>
+<a id="file-5"></a>
 
 ## references/editorial-collage-and-breakdown.md
 
@@ -926,7 +843,7 @@ python scripts/sample_editorial_camera.py camera-source.json camera-samples.json
 
 ---
 
-<a id="file-7"></a>
+<a id="file-6"></a>
 
 ## references/extendscript-defensive-rules.md
 
@@ -984,7 +901,7 @@ python scripts/sample_editorial_camera.py camera-source.json camera-samples.json
 
 ---
 
-<a id="file-8"></a>
+<a id="file-7"></a>
 
 ## references/illustration-depth-and-glass-shine.md
 
@@ -1069,6 +986,40 @@ python scripts/sample_editorial_camera.py camera-source.json camera-samples.json
 - صرّح بمستوى التحقق: فحص ساكن / محاكاة AE / تشغيل ورندر AE. المعاينة التخطيطية خارج AE لا تثبت المظهر النهائي، ولا تحوّل JSX إلى AEP محفوظ لمجرد تغيير الامتداد.
 
 المراجع التقنية: [Adobe — Stylize effects](https://helpx.adobe.com/after-effects/using/stylize-effects.html)، [Effect Match Names](https://ae-scripting.docsforadobe.dev/matchnames/effects/firstparty/)، [AVLayer Track Matte API](https://ae-scripting.docsforadobe.dev/layer/avlayer/#avlayersettrackmatte). اعتبر أسماء العرض والخيارات الخاصة بالإصدار قابلة للتغير؛ تحقق منها في البيئة الفعلية.
+
+---
+
+<a id="file-8"></a>
+
+## references/lightweight-builds.md
+
+# بناء مشاريع الأنشودة الطويلة في After Effects
+
+في نافذة الإعداد اعرض المقاسات والأسلوب البصري قبل استيراد الصور. ابنِ المقاسات التي اختارها المستخدم فقط. عندما يطلب نسخة ريل، صمّم توزيعها داخل مساحة القراءة العمودية، واربط مقطع الريل بنفس توقيت التسجيل المحلي. افحص وجود الأصول وطول التسجيل قبل الدخول في حلقة الأبيات.
+
+## تقليل العمل داخل الحلقة
+
+- ضمّن [قالب سياق البناء](../templates/salman_build_context.js) في JSX النهائي. أنشئ سياقًا واحدًا عند بدء البناء. تخزّن الدالة التالية المصدر الناجح وتعيد استخدامه في المقاسين. استخدم مسار الملف الكامل وإعدادات الاستيراد في المفتاح إذا كان الملف يُستورد بأكثر من تفسير.
+- صمّم اللمعة أو طيّة الشخصية مرة واحدة في تركيبة صغيرة بخلفية شفافة. كرّر طبقة المصدر وحرّك موضعها وتوقيتها في المشهد. عند استخدام شرائط PNG، ضع كل حالة في خلية متساوية، واقطعها بحدود التركيبة وبدّل الموضع بمفاتيح HOLD. في تحديث JSX منفرد، اكتشف الشريط أولًا واستعمل صور الطيّات القديمة عند غيابه.
+- اجمع المسارات التي تتكرر بنفس الهندسة في طبقة Trim Paths لكل اتجاه داخل التركيبة الرئيسية للمقاس. اضبط البداية والنهاية على النسبة نفسها خلال الفاصل حتى يبقى المسار مخفيًا. ضع تصحيح اللون المشترك فوق المشاهد في التركيبة الأم حين يلائمها جميعًا. احتفظ بالإضاءة المحلية عند ارتباطها بعمق الكاميرا أو موضع الشخصية.
+- اكتب مفاتيح الخاصية دفعة واحدة عبر setValuesAtTimes. قِس حدود النص بعد تطبيق الخط والاتجاه. أعد استخدام القياس للكلمة نفسها عند تطابق الخط والحجم والتباعد والوزن والتشكيل ونوع صندوق النص. احتفظ بطبقة مستقلة للكلمة ذات التوقيت الخاص.
+
+~~~javascript
+var build = createSalmanBuildContext();
+var logo = build.source(logoFile.fsName, function () {
+    return app.project.importFile(new ImportOptions(logoFile));
+});
+build.phase("Landscape scenes", function () { buildLandscapeScenes(logo); });
+$.writeln(build.timings.join("\n"));
+~~~
+
+## اختبار قبل بناء كل الأبيات
+
+شغّل مدخل السكربت بنافذة الإعداد، وابنِ مشهدًا ممثلًا مع التقديم والخاتمة مبكرًا. استعمل holdSalmanFrame لتثبيت فريم مشروع فرعي جديد مع إبقاء مفاتيح Time Remapping الأصلية. حذف آخر مفتاح قد يخفي الخاصية ويُفشل الكتابة التالية. افحص الملف النهائي بمحلل ES3 يشمل الكلمات المحجوزة مثل short.
+
+راجع أول فريم بعد الشعار عند حجمه الفعلي، وموضع آخر كلمة قبل الانتقال إلى شعار النهاية. افحص تداخل النص مع الشخصية في الأفقي والعمودي، والانتقالات بين الأبيات، وحواف الصور المفرغة. عند طلب تسليم بلا صوت ضمّن واجهة اختيار التسجيل المحلي وبيانات التوقيت.
+
+قِس زمن كل مرحلة داخل AE على الجهاز نفسه وبالخيارات نفسها، من تأكيد الإعدادات إلى فتح التركيبة. سجّل الاستيراد وبناء المشاهد وتجميع المقاسات وعدد الطبقات. زمن الرندر في Render Queue قياس مستقل. عند توفر محاكاة فقط، انشر عدد عمليات البناء التي وفّرتها واترك زمن التشغيل الفعلي للمراجعة داخل البرنامج.
 
 ---
 
@@ -1496,6 +1447,95 @@ python scripts/sample_editorial_camera.py camera-source.json camera-samples.json
 
 <a id="file-14"></a>
 
+## references/PRE_DELIVERY_CHECKLIST.md
+
+# قائمة الفحص الإلزامية قبل التسليم (PRE-DELIVERY CHECKLIST V19)
+
+قبل تسليم المشروع، افحص البنود المنطبقة أدناه. سجّل ما اختُبر برمجيًا وما اختُبر داخل AE وما لم يُختبر؛ لا تعلن نجاح بند يحتاج تشغيلًا فعليًا بناءً على فحص ساكن.
+
+حدّد نوع التسليم أولًا: طبّق بنود JSX وAssets على مشروع AE، لا حزمة صور أو حزمة المهارة. لحزم الصور، طبّق بند الهوية والمراجعة في النهاية وفحوص PNG وZIP وPDF المنطبقة.
+
+- [ ] **1. وجود ملف `.jsx` داخل ملف الـ`.zip` فعليًا**:
+  - فحص أرشيف `.zip` عبر `zipfile.ZipFile(zip_path).namelist()` والتأكد من وجود ملف `.jsx` (بالاسمين العربي والإنجليزي) في الجذر المباشر (`Root`) وبجانب مجلد `Assets/` مباشرةً، وأنه غير فارغ وكامل الاعتمادات، مع أصل واحد لكل ملف في Assets وإصدار متطابق عبر أسماء التسليم والكود.
+- [ ] **2. التسمية العربية والثنائية (`Arabic & Bilingual Naming`)**:
+  - اسم ملف `.zip` الخارجي واسم ملف `.jsx` يبدآن بعنوان عربي واضح.
+  - جميع المجلدات والكومبوزيشنات والطبقات داخل After Effects تحمل اسمًا ثنائيًا (`ENGLISH | عربي`).
+  - نافذة التنبيه الختامية `alert(...)` مكتوبة باللغة العربية الواضحة وتتضمن تفصيل المشروع والخط المطبق فعليًا.
+- [ ] **3. التحقق القرائي من الخطوط العربية (`Font Auto-Resolution + Read-Back`)**:
+  - استخدام دالة `resolveAndApplyArabicFont` التي تفحص `app.fonts.allFonts` أولًا ثم تقرأ `txtDocProp.value.font` بعد `setValue(doc)` للتأكد من تطبيق خط `LinaRound` أو `Shubbak` وعدم تجاهله بصمت.
+- [ ] **4. إصلاحات الكاميرا والأداء لـ After Effects 2026 (`Camera & CUDA GPU Fixes`)**:
+  - استخدام `createCenteredCameraRig` لتصفير إزاحة `[-960, -540]` بعد ربط الكاميرا بالـ`Null`.
+  - تصفير `ADBE Anchor Point` على `[0, 0, 0]` لكل `Shape Layer` بعد إضافة عناصر الفيكتور.
+  - تفعيل `enableGpuAnd16Bit()` (`GpuAccelType.CUDA` + `bitsPerChannel = 16`).
+  - ضبط `collapseTransformation = false` على طبقة `MASTER_BOARD` ثلاثية الأبعاد داخل `MAIN_COMP`.
+- [ ] **5. التوافق الصارم مع ExtendScript ES3 ومحرك V8**:
+  - خلو الكود تمامًا من `let`, `const`, `=>`, `.forEach`, `.map`, `.filter`, Template Literals.
+  - عدم استخدام جمع المصفوفات المباشر `value + [dx, dy, dz]` داخل تعبيرات After Effects.
+  - استخدام مصفوفة من عنصر واحد `[inEase], [outEase]` عند تطبيق `setTemporalEaseAtKey` على الخصائص المكانية (`ADBE Position`).
+  - إعادة جلب المراجع بالاسم بعد كل استدعاء لـ`addProperty()` داخل مجموعات الأشكال أو المؤثرات.
+
+- [ ] **6. الفحص الصارم لمسارات الفيكتور (`Strict Shape.vertices Setter Validation`)**:
+  - التأكد من أن دالة `addBezierSubpathsGroup` تقرأ `spData.vertices || spData.v` و`spData.inTangents || spData.i` و`spData.outTangents || spData.o`.
+  - تشغيل محاكي Node.js الصارم (`Object.defineProperty(Shape.prototype, 'vertices', ...)`) للتأكد من عدم تمرير `undefined` لأي خاصية `vertices` في جميع طبقات الشعار والأشكال.
+
+- [ ] **7. الإخراج والإيقاع والعربية (V12)**:
+  - تحديد الرسالة والنبرة والعنصر الرئيسي، وتخطيط وصلات المشاهد حسب [مرجع الإخراج](direction-rhythm-and-render-review.md).
+  - تكييف التوقيت مع القراءة، وعدم فرض الارتداد أو الحركة المستمرة على العمل الهادئ.
+  - عند توفر AE، اختبار أصعب لقطة وفحص الرندر بصريًا وسماع الصوت عند وجوده؛ وإلا التصريح بعدم الاختبار.
+  - مقارنة قفل الشعار بالأصل وفحص اتصال العربية والتشكيل والشفافية عند انطباقها.
+  - عدم استخدام نجاح فاحص HTML/DOM أو محاكي JSX كدليل على صحة AEP أو جودة الرندر.
+
+- [ ] **8. الهوية ومعنى المشهد وتسليم الصور (V14)**:
+  - ربط الفعل بمعنى البيت المعتمد دون تغيير نصه أو تفسيره حرفيًا بثمار زراعية في مشهد تنمية القدرات.
+  - توحيد ألوان جميع العناصر وفق هوية العميل، وقصر ملف التدريبات العقلية على أعمال المؤسسة.
+  - تقديم تصحيح السماء أو أي تعديل موضعي أخير على خطة تنويع الخلفيات، وإزالة سواد واجهة لقطة الشاشة فقط.
+  - التحقق من الزي العربي والنشاط التعليمي وارتكاز الأقدام والأيدي عند انطباقها.
+  - مطابقة الشعار بمصدره ومراجعة النص القرآني والترقيم؛ عدم اعتماد الكتابة المولدة مرجعًا.
+  - اختيار آخر نسخة لكل مشهد فقط، وتطابق ترقيم ZIP الصور مع PDF الملاحظات العربية بعد مراجعة الرندر.
+
+- [ ] **9. المخطوطات والكشف والريشة (V15)**:
+  - فصل مسار الكشف العريض عن مسار الريشة المرئي، وفحص التغطية قبل إعلان 100%.
+  - تكييف السرعة وسمك 18/6px والاستدقاق والارتداد مع الحرف والمقاس؛ عودة لون التشكيل بعد الومضة.
+  - فصل ألفا الشعار وWHITE_BUMP عن الريشة والفقاعات، والتحقق الفعلي من معاملات CC Glass أو تعطيله.
+  - فحص خاتمة الشعار والخلفية الداكنة وترتيب طبقات اللون؛ عدم توريث ألوان مثال سلمان أو افتراضاته إلى العميل.
+  - قراءة قيود قالب V08 المستورد في [مرجع المخطوطات](calligraphy-dual-path-and-shine.md) قبل إعادة استخدامه، مع إبقاء Style F الحالي ووصفات الشعارات والهوية السابقة.
+
+- [ ] **10. تنويع الأبيات وتسليم I2V (V16)**:
+  - قياس النص والرسم والهوامش في المقاس الفعلي، واختيار التوزيع ووصفة التحريك وفق المعنى ووقت القراءة.
+  - ترقيم الإعادات الصوتية وتحديد توقيتها، وتخطيط تنويعها دون مساس بالنص أو الصوت.
+  - إبقاء العربية مستقلة، وعدم وصف الصور أو الفيديو بأنها فيكتور قابل لتعديل أجزائه.
+  - فحص الأبيض والملابس وMultiply على الخلفية النهائية، وتطابق المقاس والمدة وFPS قبل Replace Footage.
+  - إرفاق دليل اللقطات والبرومبتات عند اختيار هذا المسار، وتسجيل ما شُغّل في AE أو I2V وما لم يُختبر.
+
+- [ ] **11. نافذة الإعداد والتوقيت والرندر (V17)**:
+  - الإلغاء يسبق أي استيراد/إنشاء؛ الأخطاء تبقي نافذة الإعداد قابلة للتصحيح، والاعتمادات لا تتضمن أسماء موروثة.
+  - مفاتيح الواجهة تربط ميزات منفذة، والمقاس وFPS والخط وقوة الحركة تطبق فعليًا، مع فحص أقصى حركة والحواف.
+  - فحص التوقيت النهائي بعد الإزاحة، بما فيه المقدمة الخالية واللازمة وfixedTiming؛ تطابق العلامات مع ظهور الكلمات دون قص صامت.
+  - فحص مرجع الصوت للطيف ووحدات خصائصه؛ تقدم الوقت خطي وتلاشيه مستقل، مع معايرة المؤثرات على الرندر.
+  - سجل المرجع يغطي المدة المعنية كاملة، ومصفوفة المقارنة تميز الهوية المطلوبة عن شكل المرجع.
+  - مراجعة الفيديو المشفر والعربية كاملة الدقة والصوت عند توفره؛ تمييز فحص البيانات/الصياغة والمحاكاة عن تشغيل AE.
+
+- [ ] **12. الوصلات والتدرّج والكاميرا والارتداد (V18)**:
+  - فصل الصفة المرصودة عن آلية محتملة أو وصفة مقترحة؛ عدم اعتماد حركة الدراسة السابقة نهائيًا بعد ملاحظة المستخدم.
+  - تماس المجسمات بالقاعدة، واتساق الخامات والضوء وألوان العميل، وتحديد قابلية تحرير PNG/الأجزاء/Rig.
+  - استمرارية اللون وقراءة النص في منتصف تغير التدرج، وتغطية جميع زوايا المسحة أو الدائرة.
+  - فصل الكاميرا عن حركة الواجهة ومحتواها، وفحص المنظور والحواف عند الذروة وأقصى إعداد حركة.
+  - تمايز الحركة الرئيسية والعوم والارتداد، وعدم تجاوز حدود الألفا والألوان أو إضافة easing ثانٍ للقيم المأخوذة مسبقًا.
+  - مقارنة قبل الحركة/ذروتها/استقرارها، ومراجعة القصور الذي حدده المستخدم دون ادعاء تطابق الرندر البرمجي مع AE.
+
+- [ ] **13. الساحة الموحدة والجيمبال والواجهات (V19 / Style G)**:
+  - هرم path → gimbal → camera، وإحداثيات محلية بعد الربط، مع فصل الحركة الرئيسية والفرعية وعدم طمس زاوية الأصل بالعوم.
+  - فحص مجال الرؤية عند التحولات والانسحاب وإعادة الزيارة؛ لا اعتبار ΔZ=3800 ضمانًا ولا إخفاء Null بديلًا لإخفاء الأبناء.
+  - ملكية واحدة لمفاتيح الشفافية والتوقيت، وعدم عودة trace بعد تلاشيه؛ نافذة عرض فعلية لكل طبقة مرئية بحسب خطة اللقطة.
+  - محاور مشتركة للكتابة والقلم، وبطاقات وشارات مرتبة في العمق، وتمييز القرص الملون عن portal matte والتفاعل المصور عن التفاعل الحقيقي.
+  - إعادة تخطيط الحوار والشبكة للأفقي والعمودي وقياس Cover من الأصول، ومراجعة العربية عند Full وإعداد الرندر النهائي.
+  - الإلغاء لا يختار صوتًا آخر بصمت؛ الصوت المحذوف عمدًا لا يولد ادعاء مزامنة أو فشلًا في التحليل البصري.
+  - عدم نقل ألوان العميل أو هندسة شعاره وصوره إلى القالب العام، وعدم إعلان اكتمال محرك غير مرفق.
+
+---
+
+<a id="file-15"></a>
+
 ## references/prebuild-dialog-and-timed-nasheed.md
 
 # نافذة الإعداد وتوقيت الأناشيد — V17
@@ -1578,7 +1618,7 @@ python scripts/validate_motion_project.py --timing timing.json --jsx Build_Proje
 
 ---
 
-<a id="file-15"></a>
+<a id="file-16"></a>
 
 ## references/reference-ledger-and-render-review.md
 
@@ -1640,7 +1680,7 @@ python scripts/review_motion_render.py renders/final_v01.mp4 --out review/shot02
 
 ---
 
-<a id="file-16"></a>
+<a id="file-17"></a>
 
 ## references/soft-3d-continuous-transitions.md
 
@@ -1753,7 +1793,7 @@ var colors = T.color(startRGB, endRGB, T.smooth(u));
 
 ---
 
-<a id="file-17"></a>
+<a id="file-18"></a>
 
 ## references/spatial-arena-camera-and-ui.md
 
@@ -1892,7 +1932,7 @@ V10 أوسع شرحًا: محطات XYZ، جيمبال مزدوج، انسحاب
 
 ---
 
-<a id="file-18"></a>
+<a id="file-19"></a>
 
 ## templates/mp3_vocal_onset_analyzer.py
 
@@ -1951,7 +1991,50 @@ def extract_vocal_envelope(audio_path, sr=16000, hop_sec=0.02):
 
 ---
 
-<a id="file-19"></a>
+<a id="file-20"></a>
+
+## templates/salman_build_context.js
+
+```javascript
+/* Include once in a standalone ES3 script. Create one context per build. */
+function createSalmanBuildContext() {
+    var sources = {}, timings = [];
+    return {
+        source: function (key, create) {
+            var id = "source:" + key;
+            if (!sources.hasOwnProperty(id)) sources[id] = create();
+            return sources[id];
+        },
+        phase: function (name, build) {
+            var start = new Date().getTime();
+            try { return build(); }
+            finally { timings.push(name + ": " + (new Date().getTime() - start) + " ms"); }
+        },
+        timings: timings
+    };
+}
+
+/* Use on a new AV layer whose source is a comp or movie. Times are seconds. */
+function holdSalmanFrame(layer, sourceTime, begin, end) {
+    if (!layer.canSetTimeRemapEnabled || end <= begin ||
+        sourceTime < 0 || sourceTime >= layer.source.duration) {
+        throw Error("Invalid freeze interval or source for " + layer.name);
+    }
+    layer.startTime = begin;
+    layer.timeRemapEnabled = true;
+    var remap = layer.property("ADBE Time Remapping");
+    for (var key = 1; key <= remap.numKeys; key++) {
+        remap.setValueAtKey(key, sourceTime);
+    }
+    layer.inPoint = begin;
+    layer.outPoint = end;
+    if (layer.hasAudio) layer.audioEnabled = false;
+}
+```
+
+---
+
+<a id="file-21"></a>
 
 ## templates/salman_calligraphy_glass_shine_v08_template.jsx
 
@@ -3079,7 +3162,7 @@ def extract_vocal_envelope(audio_path, sr=16000, hop_sec=0.02):
 
 ---
 
-<a id="file-20"></a>
+<a id="file-22"></a>
 
 ## templates/salman_motion_starter_template.js
 
@@ -3455,7 +3538,7 @@ def extract_vocal_envelope(audio_path, sr=16000, hop_sec=0.02):
 
 ---
 
-<a id="file-21"></a>
+<a id="file-23"></a>
 
 ## templates/salman_motion_timing_helpers.js
 
@@ -3538,7 +3621,7 @@ var SalmanMotionTiming = (function () {
 
 ---
 
-<a id="file-22"></a>
+<a id="file-24"></a>
 
 ## templates/salman_prebuild_setup.jsx
 
@@ -3663,7 +3746,7 @@ var SalmanMotionSetup = (function () {
 
 ---
 
-<a id="file-23"></a>
+<a id="file-25"></a>
 
 ## templates/salman_spatial_arena_helpers.js
 
@@ -3842,7 +3925,7 @@ var SalmanSpatialArena = (function () {
 
 ---
 
-<a id="file-24"></a>
+<a id="file-26"></a>
 
 ## templates/stereo_wav_sfx_generator.py
 
@@ -3908,7 +3991,7 @@ def write_stereo_wav(filepath, left_samples, right_samples):
 
 ---
 
-<a id="file-25"></a>
+<a id="file-27"></a>
 
 ## templates/svg_to_ae_bezier_parser.py
 
@@ -4049,7 +4132,7 @@ def parse_svg_path_to_ae_subpaths(d_str, center_x=0.0, center_y=0.0, scale=1.0):
 
 ---
 
-<a id="file-26"></a>
+<a id="file-28"></a>
 
 ## scripts/review_motion_render.py
 
@@ -4169,7 +4252,7 @@ if __name__ == "__main__":
 
 ---
 
-<a id="file-27"></a>
+<a id="file-29"></a>
 
 ## scripts/sample_editorial_camera.py
 
@@ -4250,7 +4333,7 @@ if __name__ == "__main__":
 
 ---
 
-<a id="file-28"></a>
+<a id="file-30"></a>
 
 ## scripts/validate_motion_project.py
 
@@ -4406,7 +4489,7 @@ if __name__ == "__main__":
 
 ---
 
-<a id="file-29"></a>
+<a id="file-31"></a>
 
 ## scripts/validate_png_assets.py
 

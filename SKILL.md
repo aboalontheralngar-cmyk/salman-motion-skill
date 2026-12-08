@@ -1,7 +1,7 @@
 ---
 name: salman-after-effects-motion
 description: >
-  Salman Motion V20: create editable Arabic motion graphics and Adobe After Effects projects
+  Salman Motion V21: create editable Arabic motion graphics and Adobe After Effects projects
   with ExtendScript JSX, native shapes, SVG/Bezier paths, Arabic typography, camera tours,
   map dives, nasheed timing and stereo SFX. Use for logo/brand animation, motion storyboards,
   brand-consistent scene redesign and open AE project requests. Includes Styles A-G:
@@ -15,7 +15,11 @@ description: >
   Includes ES3 rules, lightweight packaging and honest validation limits.
 ---
 
-# Salman After Effects Motion (V20 — الكولاج التحريري المتصل وكواليس الحركة)
+# Salman After Effects Motion (V21 — بناء المشاريع الطويلة)
+
+## بناء المشاريع الطويلة — V21
+
+عند بناء عشرات المشاهد أو أكثر من مقاس، طبّق [دليل البناء الخفيف](references/lightweight-builds.md) لتشارك المصادر وتقيس زمن البناء داخل After Effects.
 
 ## الكولاج التحريري 2.5D وكواليس الحركة — V20
 
