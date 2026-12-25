@@ -1,0 +1,36 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none'">
+<title>حفظ إعدادات الأنشودة</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#101921;color:#f8f4e8;font:17px/1.8 Tahoma,Arial,sans-serif}main{margin:6vh auto;max-width:760px;padding:26px}small{color:#edc785}h1{font-size:30px;margin:8px 0}p{color:#c6d3de}textarea{width:100%;background:#192631;color:#ecf1f6;border:1px solid #506573;border-radius:12px;resize:vertical;padding:18px;font:15px/1.65 Consolas,monospace}button{border:0;border-radius:10px;padding:14px 24px;font:bold 16px Tahoma;cursor:pointer;background:#edc785;color:#15202b;margin:12px 0}button:disabled{opacity:.45;cursor:default}output{display:block;font-size:15px}</style>
+<main><small>إلهي كُن بإخواني لطيفًا  /  إعدادات المونتاج</small>
+<h1>حفظ ملف JSON</h1><p>الصق النص المنسوخ من نافذة «نقل JSON» هنا. تعمل الصفحة على جهازك دون إرسال أي بيانات.</p>
+<textarea dir="ltr" id="data" rows="12" autofocus spellcheck="false" placeholder="Ctrl + V"></textarea>
+<output id="status" role="status">بانتظار الإعدادات</output><button id="save" disabled>اختيار مكان الحفظ</button>
+</main>
+<script>
+const box=document.querySelector('#data'),msg=document.querySelector('#status'),btn=document.querySelector('#save');
+let body;
+box.oninput=()=>{
+ btn.disabled=true;body=null;
+ try{
+ const obj=JSON.parse(box.value.trim());
+ if(!/^Ilahi-V\d+$/.test(obj.preset)||typeof obj.titleText!=='string'||typeof obj.wind!=='boolean')throw Error();
+ body=JSON.stringify(obj,null,2);
+ msg.textContent='جاهز للحفظ • '+obj.titleText+' • '+(obj.vocalist||'');
+ btn.disabled=false;
+ }catch(e){msg.textContent='الصق النص كاملًا من أول قوس إلى آخر قوس.'}
+};
+btn.onclick=async()=>{
+ if(!body)return;
+ const fileName='Ilahi_Preset.json',data=body;
+ try{
+ if(!window.showSaveFilePicker)throw Error();
+ const handle=await window.showSaveFilePicker({suggestedName:fileName,types:[{description:'JSON',accept:{'application/json':['.json']}}]});
+ const stream=await handle.createWritable();await stream.write(data);await stream.close();
+ msg.textContent='تم حفظ '+handle.name;
+ }catch(e){
+ if(e.name==='AbortError'){msg.textContent='أُلغي الحفظ';return}
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));link.download=fileName;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+ msg.textContent='طلبت الصفحة التنزيل عبر المتصفح. راجع مجلد التنزيلات.';
+ }
+};
+</script></html>

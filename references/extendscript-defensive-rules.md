@@ -44,7 +44,7 @@
 
 ## 4. رصف الكلمات العربية ديناميكيًا (`Dynamic RTL Word Layout via sourceRectAtTime`)
 
-لمنع تداخل الكلمات العربية أو التصاقها عند تحريك النصوص كلمةً بكلمة:
+طريقة اختيارية عند طلب طبقة منفردة لكل كلمة فقط. في الأناشيد طبّق افتراضيًا [طبقة واحدة لكل شطر](salman-nasheed.md).
 1. أنشئ طبقة نصية لكل كلمة وطبّق عليها الخط العربي أولًا عبر `resolveAndApplyArabicFont`.
 2. قس أبعاد الكلمة الفعلية عبر `var rect = wordLayer.sourceRectAtTime(0, false);`.
 3. اضبط نقطة ارتكاز الكلمة في منتصفها: `[rect.left + rect.width * 0.5, rect.top + rect.height * 0.5]`.

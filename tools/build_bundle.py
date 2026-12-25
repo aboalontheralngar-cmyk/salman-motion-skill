@@ -12,8 +12,8 @@ def sources():
     yield ROOT / 'SKILL.md'
     for directory, suffixes in [
         ('references', {'.md'}),
-        ('templates', {'.py', '.js', '.jsx'}),
-        ('scripts', {'.py', '.js', '.jsx'}),
+        ('templates', {'.py', '.js', '.jsx', '.json', '.html'}),
+        ('scripts', {'.py', '.js', '.jsx', '.cjs'}),
     ]:
         yield from sorted(p for p in (ROOT / directory).rglob('*') if p.suffix in suffixes)
 
@@ -23,7 +23,7 @@ def build():
     if not files[0].is_file():
         raise ValueError('SKILL.md is missing')
     skill = files[0].read_text(encoding='utf-8')
-    version = re.search(r'Salman Motion (V\d+)', skill)
+    version = re.search(r'(?:Salman Motion|مهارة سلمان للموشن جرافيك) (V[0-9]+)', skill)
     if version is None:
         raise ValueError('Could not identify skill version')
     chunks = [
@@ -38,14 +38,14 @@ def build():
         chunks.append(f'{index}. [{rel}](#{"file-" + str(index)})')
     for index, path in enumerate(files, 1):
         rel = path.relative_to(ROOT).as_posix()
-        content = path.read_text(encoding='utf-8').rstrip()
+        content = path.read_text(encoding='utf-8-sig').rstrip()
         chunks.append(f'\n---\n\n<a id="file-{index}"></a>\n\n## {rel}\n')
         if path.suffix == '.md':
             chunks.append(content)
         else:
             fences = re.findall(r'`+', content)
             fence = '`' * max(3, max(map(len, fences), default=0) + 1)
-            language = 'python' if path.suffix == '.py' else 'javascript'
+            language = {'.py': 'python', '.json': 'json', '.html': 'html'}.get(path.suffix, 'javascript')
             chunks.append(f'{fence}{language}\n{content}\n{fence}')
     return '\n'.join(chunks) + '\n', len(files)
 
